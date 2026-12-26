@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!--
+  STATUS TRACKER TEMPLATE — file HTML viết tay, KHÔNG sinh từ .md
+  (xem quy ước trong 00-QUY-TRINH-DONG-BO-MD-HTML.md)
+  Cách dùng: Architect copy file này vào thư mục báo cáo của dự án,
+  sửa khối TRACKER_DATA bên dưới bằng dữ liệu thật, mở bằng browser.
+  Cập nhật liên tục theo skills/STATUS-TRACKER.md (G-TR-01…04).
+-->
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Status Tracker — VSTSynthReplix</title>
+<style>
+  :root{
+    --color-bg:#0f1420; --color-surface:#1a2233; --color-surface2:#232e45;
+    --color-text:#e8ecf4; --color-muted:#9aa7c2; --color-brand:#4f8cff;
+    --color-ok:#3fb950; --color-warn:#d29922; --color-bad:#f85149;
+    --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px;
+    --radius-md:10px; --text-body:15px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--color-bg);color:var(--color-text);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:var(--text-body);
+    padding:var(--space-6);max-width:1280px;margin-inline:auto}
+  h1{font-size:24px;margin:0 0 var(--space-2)}
+  h2{font-size:18px;margin:var(--space-6) 0 var(--space-3);color:var(--color-brand)}
+  .meta{color:var(--color-muted);font-size:13px;margin-bottom:var(--space-4)}
+  table{width:100%;border-collapse:collapse;background:var(--color-surface);
+    border-radius:var(--radius-md);overflow:hidden;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--color-surface2);vertical-align:top}
+  th{background:var(--color-surface2);color:var(--color-muted);font-weight:600;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+  .notdone{background:#3a2b12;color:var(--color-warn)}
+  .doing{background:#12283a;color:var(--color-brand)}
+  .done{background:#12331f;color:var(--color-ok)}
+  .diff-bad{background:#3a1414;color:var(--color-bad);font-weight:700}
+  .score{display:inline-flex;align-items:center;gap:8px}
+  .bar{width:90px;height:8px;background:var(--color-surface2);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px}
+  .s5 i{background:var(--color-ok)} .s4 i{background:#7bc98a} .s3 i{background:var(--color-warn)}
+  .s2 i{background:#e8804a} .s1 i{background:var(--color-bad)}
+  .w5w{font-size:12.5px;color:var(--color-muted);line-height:1.5}
+  .w5w b{color:var(--color-text)}
+  a{color:var(--color-brand)}
+  .summary{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--space-3);margin-top:var(--space-3)}
+  .card{background:var(--color-surface);border-radius:var(--radius-md);padding:var(--space-3);text-align:center}
+  .card .role{font-weight:700;margin-bottom:6px}
+  .card .avg{font-size:26px;font-weight:800}
+  .note{background:var(--color-surface);border-left:3px solid var(--color-warn);
+    padding:var(--space-3) var(--space-4);border-radius:0 var(--radius-md) var(--radius-md) 0;
+    margin-top:var(--space-4);font-size:13.5px;color:var(--color-muted)}
+</style>
+</head>
+<body>
+
+<h1 id="t-title">Status Tracker</h1>
+<div class="meta" id="t-meta"></div>
+
+<h2>1 · Đầu việc (5W + 3Q)</h2>
+<table>
+  <thead><tr><th>Đầu việc</th><th>5W</th><th>3Q</th><th>Owner</th><th>Trạng thái</th><th>Bằng chứng</th></tr></thead>
+  <tbody id="t-tasks"></tbody>
+</table>
+
+<h2>2 · Điểm các role</h2>
+<table>
+  <thead><tr><th>Role</th><th>Tiêu chí</th><th>Tự chấm</th><th>Architect chấm</th><th>Chênh lệch</th><th>Bằng chứng</th></tr></thead>
+  <tbody id="t-scores"></tbody>
+</table>
+<div class="summary" id="t-summary"></div>
+
+<h2>3 · Blocker</h2>
+<table>
+  <thead><tr><th>Blocker</th><th>Chặn việc</th><th>Người gỡ</th><th>Từ khi nào</th><th>Số vòng</th></tr></thead>
+  <tbody id="t-blockers"></tbody>
+</table>
+
+<div class="note" id="t-note"></div>
+
+<script>
+/* ============================================================
+   ARCHITECT ĐIỀN DỮ LIỆU TẠI ĐÂY (JSON thuần, không cần biết JS)
+   ============================================================ */
+const TRACKER_DATA = {
+  project: "VSTSynthReplix",
+  cycle: "Six product passes built · PatchLab WAV analysis/generation observed in JUCE host · installer now stages factory resources · FL Studio 21 gate pending",
+  updated: "2026-11-15 23:40:37 +07:00",
+  tasks: [
+    {
+      id: "VSR-BA-01", name: "Requirements, acceptance and WAV flow",
+      w: { what:"Define PatchLab and Field3D scope and failure paths", where:"docs/plan/BAData/round01.md; docs/diagrams/patchlab-wav-analysis.drawio",
+           when:"Before pass 3", how:"Trace each REQ-ID to implementation and evidence", who:"Architect/BA — Codex" },
+      q: { missing:"Independent sign-off for final acceptance", bottleneck:"Host-level behavior must be verified after the gated passes", ok:"Requirements and failure paths are recorded in the BA flow and draw.io diagram" },
+      owner: "Architect/BA — Codex", status: "doing", evidence: "plan/BAData/round01.md"
+    },
+    {
+      id: "VSR-P2-01", name: "PatchLab WAV import, scan, trim and cancel",
+      w: { what:"Import an isolated WAV and show async waveform/metadata/trim diagnostics", where:"engine/plugin/Source/PluginProcessor.*; ReferenceAnalysisPanel.*",
+           when:"Pass 2; before deep analysis", how:"Release build then exercise drop/Browse/error/cancel in FL", who:"PatchLab implementation — Codex" },
+      q: { missing:"FL Studio Browse/drop, malformed-file recovery and responsiveness evidence", bottleneck:"Host load follows six product passes and ten review rounds", ok:"Async import, trim, waveform, cancel and validation compile" },
+      owner: "PatchLab implementation — Codex", status: "doing", evidence: "../ITERATION_LOG.md"
+    },
+    {
+      id: "VSR-P3-01", name: "Deep pitch/envelope/spectrum/layer analysis",
+      w: { what:"Estimate pitch, onset, ADSR, spectrum, harmonic/noise balance and candidate oscillator layers with confidence", where:"engine/plugin/Source (new analyzer module)",
+           when:"Product pass 3", how:"Analyze the 7-second isolated demo clip and expose user-correctable findings", who:"PatchLab implementation — Codex" },
+      q: { missing:"Validate heuristic estimates against source MIDI/render and repeat analysis in FL Studio", bottleneck:"Pitch/ADSR/layer scores remain uncalibrated; WAV has no original note-off or OSC metadata", ok:"Compiled analyzer observed in JUCE host on the 7-second stereo demo: five onsets, 30% pitch vote share, 880 Hz candidate; marked ambiguous" },
+      owner: "PatchLab implementation — Codex", status: "doing", evidence: "../ITERATION_LOG.md"
+    },
+    {
+      id: "VSR-P4-01", name: "Generate editable patch and A/B source",
+      w: { what:"Apply root/ADSR/OSC controls, extract a phase-aligned wavetable bank, and compare MIDI output to the reference", where:"engine/plugin/Source/PluginProcessor.cpp; ReferenceAnalysisPanel.cpp",
+           when:"Product pass 4", how:"Inspect analysis/patch controls and audition/recall in FL Studio", who:"PatchLab implementation — Codex" },
+      q: { missing:"FL MIDI audition/A-B, rendered comparison and save/reopen evidence", bottleneck:"Source layer count and note-off are absent; both generated OSCs share one extracted bank", ok:"JUCE host confirmed an editable two-OSC patch with three phase-aligned frames loaded in each OSC" },
+      owner: "PatchLab implementation — Codex", status: "doing", evidence: "../ITERATION_LOG.md"
+    },
+    {
+      id: "VSR-P5-01", name: "Patch effects, sidechain and Field3D spatial DSP",
+      w: { what:"Complete EQ/modulation/reverb/sidechain and make XYZ/spread/level/pan/width alter audio", where:"engine/plugin/Source and field3d/Field3DProcessor.*",
+           when:"Product pass 5", how:"Measure signal changes and route sources/kick in FL Studio", who:"Audio DSP implementation — Codex" },
+      q: { missing:"FL mixer routing/state recall; Field3D per-source multi-input controls and output meter are absent; audible behavior unverified", bottleneck:"Direct FL Studio evidence and Field3D scope decision remain", ok:"Release builds contain EQ, sidechain bus, single-stereo-stream Field3D DSP and input RMS meter" },
+      owner: "Audio DSP implementation — Codex", status: "doing", evidence: "../ITERATION_LOG.md"
+    },
+    {
+      id: "VSR-P6-01", name: "Final FL Studio 21 host gate",
+      w: { what:"Scan/open both VST3; test MIDI/import/A-B/save-reopen/sidechain/Field3D routing", where:"FL Studio 21 local installation",
+           when:"After six product passes and ten evidence rounds", how:"Pin project, host version and binary hashes in QC evidence", who:"Codex implementation; independent QC review" },
+      q: { missing:"Install/scan current bundles; FL load, playback, MIDI/A-B, routing and save/reopen evidence", bottleneck:"FL default path has known older PatchLab/Field3D bundles and ProgramData resources are absent; replacing them requires elevated -UpdateExisting install", ok:"JUCE host analysis/generation observed; installer now validates both Release bundles and the 215 wavetable / 217 preset resource files" },
+      owner: "Architect + QC", status: "notdone", evidence: "../LAP-10X.md"
+    },
+    {
+      id: "VSR-QC-10X", name: "Ten review rounds and final independent pin",
+      w: { what:"Record forward/reverse acceptance reviews, fixes and exact artifact evidence", where:"LAP-10X.md; audit/vong-*/",
+           when:"Before final FL Studio load; round evidence continues until the host gate", how:"Each round records findings, owner, due round and current hashes", who:"Architect/implementation — Codex; independent QC reviewer" },
+      q: { missing:"No further round-review work; product/host gaps remain tracked separately", bottleneck:"FL Studio acceptance still needs direct observation", ok:"Rounds 1–10 have audit/evidence records and exact final pins are recorded" },
+      owner: "Architect + QC", status: "done", evidence: "../LAP-10X.md"
+    }
+  ],
+  scores: [],
+  blockers: [
+    { desc:"Final DAW acceptance cannot be established from source/build review alone", tasks:"VSR-P2-01, VSR-P3-01, VSR-P4-01, VSR-P5-01, VSR-P6-01", owner:"Codex — implementation; independent QC checks evidence", since:"2026-11-15", rounds:6 }
+  ],
+  note: "Tự hỏi mỗi vòng: Tại sao vẫn chưa ổn? Ngày 2026-11-15, PatchLab Release được mở trong JUCE AudioPluginHost và phân tích demo 7 giây stereo 48 kHz: peak -6.0 dBFS, năm onset, pitch vote share 30% và 880 Hz candidate; plugin đánh dấu phân tích ambiguous/uncalibrated. ADSR là macro candidate A 0.36 s, D 0.52 s, S 69.3%, confidence khoảng 12%; release unknown và generation dùng fallback 100 ms. Patch được tạo với hai OSC do người dùng chọn, mỗi OSC có ba frame từ cùng bank; đây không xác nhận source có hai OSC độc lập. Lần mở đầu báo thiếu saved wavetable asset; generation thay asset trong phiên hiện tại, nhưng chưa lưu/mở lại. Chưa audition MIDI, chưa làm A/B và chưa đo sai số âm thanh. FX sidechain chỉ nhận bus được route, chưa trigger trực tiếp từ kick WAV. PatchLab earlier demo-observation Release SHA-256 DF6B5C2C1B2D9D311605700150C615E6FC91675CEE7F2180A81B74F636B19FC5; current rebuilt PatchLab Release SHA-256 80401FA065E7F5400423DA01978FC532C0CA32FF46090FD3EB26E1F125132E02; legacy wt1/wt2 fallback compiled but not host-verified; Field3D previous local Release SHA-256 1D108619ACC3E5EC7DF81D5E91EB5FA76C4DE1BA74D8FE141EA3470A759614F9; current Field3D Release SHA-256 8714308FAD884A97964607C52451E743CC5F21A445C368F329E0007483BE0615 (built; final visual pass not host-verified). Field3D now reuses gin::ParamHeader and CopperLookAndFeel; its final bundle is not installed in FL. Installer now stages 215 factory wavetables and 217 flattened presets into ProgramData with per-file SHA-256 checks, but has not been run. Bản AppData user VST3: PatchLab 1EE6D25FFDAB807922858D5D80EC46572D7F3928A3D1ABEFD8FD62121BBC05DC, Field3D 81EB8ED4F02E3C59A7BBF811F12CB0EC54CDE8A7E7B01B3EE297371C94B1F2B8. Bản FL default Program Files: PatchLab 62F48001B2960E106A8EA5B97ACD43772322F4F46BE323FAD19271B77B2F959B, Field3D 81EB8ED4F02E3C59A7BBF811F12CB0EC54CDE8A7E7B01B3EE297371C94B1F2B8. Cần elevated -UpdateExisting install; JUCE host retry cho PatchLab 8040 không hoàn tất: ảnh lỗi “foreground window did not report a process id”, tiến trình host không còn sau refresh; không có Windows Application Error/WER event phù hợp. FL Studio 21 chưa load local Release nên acceptance gate còn mở. Field3D vẫn là một stereo stream mỗi instance, không phải multi-source spatial mixer.";
+    const color = avg >= 3 ? "var(--color-ok)" : "var(--color-bad)";
+    return `<div class="card"><div class="role">${esc(role)}</div>
+      <div class="avg" style="color:${color}">${avg.toFixed(1)}</div>
+      <div style="font-size:12px;color:var(--color-muted)">${label} · ${arr.length} tiêu chí</div></div>`;
+  }).join("");
+
+  document.getElementById("t-blockers").innerHTML = d.blockers.map(b => `
+    <tr><td>${esc(b.desc)}</td><td>${esc(b.tasks)}</td><td>${esc(b.owner)}</td>
+    <td>${esc(b.since)}</td>
+    <td>${b.rounds > 2 ? `<span class="pill diff-bad">${b.rounds} vòng — leo thang!</span>` : b.rounds + " vòng"}</td></tr>`
+  ).join("");
+
+  document.getElementById("t-note").textContent = d.note || "";
+})();
+</script>
+</body>
+</html>
+
+
+
+
+
+

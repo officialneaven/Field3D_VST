@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FL Studio host-check probe — 2026-11-15</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../../.instruction/instructions-main/instructions-main/README.html">instruction</a> · .. / .. / .. / VSTSynthReplix / docs</div>
+<div class="meta">Tự động render từ <code>..\..\..\VSTSynthReplix\docs\FL-STUDIO-HOST-CHECK-2026-11-15.md</code> · 2026-11-16 00:02 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="fl-studio-host-check-probe-2026-11-15">FL Studio host-check probe — 2026-11-15</h1>
+<h2 id="result">Result</h2>
+<p>FL Studio 21 launched, and a host-check project based on FL's default Drum &amp; Bass Template was saved at. Neither target plugin was inserted:</p>
+<p>E:/Work Hold/VSTSynthReplix/demo/VSTSynthReplixHostCheck/VSTSynthReplixHostCheck.flp</p>
+<p>FL Studio Plugin Manager v1.7.0.3914 completed a scan after the user VST3 folder was added as an extra search path. Searching the results for PatchLab and Field3D returned 0 plugins for each. Neither plugin was opened or loaded, so MIDI, WAV import, sound, sidechain, Field3D routing, and plugin-state save/reopen behavior were not tested.</p>
+<h2 id="why-the-scan-did-not-find-them">Why the scan did not find them</h2>
+<p>The bundles exist under:</p>
+<p>C:/Users/Lenovo LOQ 15/AppData/Local/Programs/Common/VST3/PatchLab.vst3
+C:/Users/Lenovo LOQ 15/AppData/Local/Programs/Common/VST3/Field3D.vst3</p>
+<p>The Plugin Manager recorded that user directory as a VST custom search path. Image-Line documents that custom search paths are for VST 1/2; Windows VST3 plugins must be installed in the listed default system directories. The previous attempt to copy to C:/Program Files/Common Files/VST3 was denied by Windows, so a scan from the current user location is not sufficient. See <a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_externalplugins.htm">Image-Line's Windows plugin installation locations</a> and <a href="https://www.image-line.com/fl-studio-learning-content/fl-studio-online-manual/html/envsettings_files.htm">Plugin Manager path limitations</a>.</p>
+<p>The extra user path was removed from Plugin Manager after confirming it did not expose these VST3s.</p>
+<h2 id="pinned-release-bundles">Pinned Release bundles</h2>
+<ul>
+<li>PatchLab at the time of the host probe: 1EE6D25FFDAB807922858D5D80EC46572D7F3928A3D1ABEFD8FD62121BBC05DC</li>
+<li>Field3D: 81EB8ED4F02E3C59A7BBF811F12CB0EC54CDE8A7E7B01B3EE297371C94B1F2B8</li>
+</ul>
+<h2 id="subsequent-patchlab-release-build">Subsequent PatchLab Release build</h2>
+<ul>
+<li>Pass-6 fidelity changes rebuilt PatchLab as <code>62F48001B2960E106A8EA5B97ACD43772322F4F46BE323FAD19271B77B2F959B</code>; Field3D is unchanged at the hash above.</li>
+<li>The system installer now stages the Release bundles directly from this project and validates their hashes. The new PatchLab binary has not been loaded in FL Studio; all host behavior remains open.</li>
+</ul>
+<h2 id="acceptance-state">Acceptance state</h2>
+<p>VSR-HOST-01 remains open. This probe confirms only that FL Studio 21 starts, a project can be saved in the requested demo folder, and the user-location scan does not discover the VST3 bundles. The installer script at install-vst3-system.ps1 validates both project Release bundles and staged/destination hashes, refuses unapproved bundle overwrites, and requires an elevated PowerShell session. It now also stages the PatchLab factory wavetable and preset resources into the ProgramData resource root with per-file hash checks, keeping wavetable categories and flattening factory presets. It has not been run. The current FL default path contains known older bundles, so run the installer elevated with -UpdateExisting.</p>
+<p>The current PatchLab build extracts up to eight phase-aligned frames from a stable pitch run, falling back to a single cycle when none is found. Its OSC banks still share those frames; OSC 2 stays disabled until the user confirms another layer. Estimates remain heuristic, the bank is mono and independently normalized, and exact source ADSR/oscillator-layer recovery and iterative spectral fitting are not implemented.</p>
+<h2 id="field3d-stereo-image-follow-up-2026-11-15">Field3D stereo-image follow-up — 2026-11-15</h2>
+<ul>
+<li>The first FL Studio load showed Field3D in the Master effects chain. The previous UI showed a fixed spread halo based on parameter values, not the live stereo signal; this is why the stereo image was not representative.</li>
+<li>Rebuilt Field3D with an audio-backed L/R vectorscope and live IN/OUT levels, correlation, Side/Mid ratio, and separate L/R markers in the XYZ scene. Final local Release binary SHA-256: <code>707B1DCD647AEE33DF1CD1EDF307C1449C2F57E1A4E2F213F39D90FC7F5349DC</code>.</li>
+<li>Saved the updated host-check project separately as <code>E:/Work Hold/VSTSynthReplix/demo/VSTSynthReplixHostCheck/VSTSynthReplixField3DStereoScope.flp</code>.</li>
+<li><strong>Still pending:</strong> the system VST3 directory contained the prior hash <code>81EB8ED4F02E3C59A7BBF811F12CB0EC54CDE8A7E7B01B3EE297371C94B1F2B8</code>; FL Studio was closed before replacement. The updated binary is awaiting elevation. The live vectorscope has not been confirmed in FL Studio playback.</li>
+</ul>
+<h2 id="field3d-stereo-image-follow-up">Field3D stereo-image follow-up</h2>
+<ul>
+<li>Release Field3D was rebuilt with a rolling 2,048-point Mid/Side vectorscope and 3D pan/spread driven by measured output audio; hard-panned mono collapses to a point at the measured edge. Build hash: <code>14DE58EFD25D709260D7606AD423A21E84361D4EABD574F2CB8C82D9DD24BF87</code>.</li>
+<li>The system VST3 bundle is still the previous build at hash <code>81EB8ED4F02E3C59A7BBF811F12CB0EC54CDE8A7E7B01B3EE297371C94B1F2B8</code>; the attempted elevated install was canceled. No FL Studio playback verification has occurred for the new vectorscope.</li>
+<li>Status: source and Release build verified; FL Studio load/playback remains open.</li>
+</ul>
+<h2 id="patchlab-envelope-analysis-follow-up">PatchLab envelope-analysis follow-up</h2>
+<ul>
+<li>Attack estimation now uses an interpolated 10–90% rise mapped to the engine's exponential attack law. Release is fit only when the analyzer finds both a stable hold and a falling tail; otherwise the UI reports unknown and patch generation uses a 100 ms default.</li>
+<li>The layer control now matches the engine's two OSC slots and labels the spectral-group count as a heuristic, separate from the generated OSC count.</li>
+<li>PatchLab Release hash: <code>DF6B5C2C1B2D9D311605700150C615E6FC91675CEE7F2180A81B74F636B19FC5</code>. Current system-installed PatchLab remains <code>62F48001B2960E106A8EA5B97ACD43772322F4F46BE323FAD19271B77B2F959B</code> and Field3D remains <code>81EB8ED4F02E3C59A7BBF811F12CB0EC54CDE8A7E7B01B3EE297371C94B1F2B8</code>.</li>
+<li>The installer hash pins now point to both current project builds. FL Studio has not loaded these new bundles; their host behavior remains unverified.</li>
+</ul>
+<h2 id="field3d-editor-redesign-2026-11-15">Field3D editor redesign — 2026-11-15</h2>
+<ul>
+<li>Reused FigBug Wavetable's actual GIN <code>CopperLookAndFeel</code> and its Inter/copper/charcoal styling in Field3D.</li>
+<li>Reworked the editor into a two-column spatial control bank beside dedicated 3D-field and L/R vectorscope panels. The vectorscope uses conventional L/R XY axes, with mono content on the diagonal; live level, correlation and Side/Mid measurements remain visible.</li>
+<li>Release binary SHA-256: <code>2018771275DB68B6BCCDFF05DAFADA0B95672F9344C8E43A94B52921904C73DC</code>. The clean incremental build emitted no compiler warnings.</li>
+<li>FL Studio has not loaded this updated bundle. The system copy remains at <code>81EB8ED4F02E3C59A7BBF811F12CB0EC54CDE8A7E7B01B3EE297371C94B1F2B8</code>; the previously canceled elevated installer is still the only path to installing the new build for the FL Studio test.</li>
+</ul>
+<h2 id="local-juce-host-ui-check-2026-11-15">Local JUCE host UI check — 2026-11-15</h2>
+<ul>
+<li>The rebuilt Field3D bundle was discovered by JUCE AudioPluginHost from the project's local Release VST3 folder and its editor opened successfully.</li>
+<li>This confirmed UI instantiation only. The helper host had no routed audio source, so its vectorscope showed no signal; this did not verify Field3D DSP or stereo response. FL Studio remains the required acceptance host and the new bundle has not been installed there.</li>
+<li>The helper host's temporary VST3 scan path was written to its settings file for this check. The original settings backup is <code>demo/AudioPluginHost-original.settings</code>; the host process remained open after the editor preview was closed, so restore-on-exit has not been verified.</li>
+</ul>
+<h2 id="patchlab-wav-analysis-and-patch-generation-in-juce-audiopluginhost-2026-11-15">PatchLab WAV analysis and patch generation in JUCE AudioPluginHost — 2026-11-15</h2>
+<ul>
+<li>Opened the local Release PatchLab VST3 in JUCE AudioPluginHost and imported demo/CuMai-Synth-Drop-7s.wav (7.0 seconds, 48 kHz, stereo). The compiled plugin UI completed analysis and enabled patch generation.</li>
+<li>The analyzer reported peak −6.0 dBFS, near-silence 0%, near-full-scale 0.000%, and five onsets. The pitch candidate had 30% vote share and was explicitly marked uncalibrated/ambiguous. The UI displayed root MIDI 81 with its own octave labels (C3 = MIDI 60) and a pitch-band candidate at 880 Hz; preserve MIDI and Hz values because the displayed note name does not follow the common scientific-octave convention.</li>
+<li>ADSR output was a low-confidence macro candidate (about 12%): attack 0.36 s, decay 0.52 s, sustain 69.3%; release was unknown because the clip has no isolated note-off tail. Generation applied a 100 ms release fallback. A rendered WAV cannot reveal the original MIDI note-off.</li>
+<li>Selected two generated OSC slots. The generation status confirmed two active engine OSCs and three phase-aligned source frames loaded into each. Both OSCs use the same extracted bank; this does not establish that the source contained two independent oscillators or layers. No spectral-error fitting or source separation was performed.</li>
+<li>A missing saved-wavetable asset warning appeared when the plugin first opened. Generating from the imported reference replaced the unavailable saved asset for this live session. Patch state was not saved/reopened, and no MIDI audition or source-vs-synth audio comparison was performed.</li>
+<li>This is compiled analyzer/generator UI evidence in JUCE AudioPluginHost only. It is not FL Studio acceptance. At that observation, local PatchLab Release SHA-256 was DF6B5C2C1B2D9D311605700150C615E6FC91675CEE7F2180A81B74F636B19FC5 and local Field3D Release was 1D108619ACC3E5EC7DF81D5E91EB5FA76C4DE1BA74D8FE141EA3470A759614F9. The user-local AppData VST3 copies rehashed to PatchLab 1EE6D25FFDAB807922858D5D80EC46572D7F3928A3D1ABEFD8FD62121BBC05DC and Field3D 81EB8ED4F02E3C59A7BBF811F12CB0EC54CDE8A7E7B01B3EE297371C94B1F2B8. The FL default Program Files VST3 copies are PatchLab 62F48001B2960E106A8EA5B97ACD43772322F4F46BE323FAD19271B77B2F959B and Field3D 81EB8ED4F02E3C59A7BBF811F12CB0EC54CDE8A7E7B01B3EE297371C94B1F2B8; these default-path bundles are older than the local Release builds.</li>
+<li>The FX panel states that a kick must be routed to the optional sidechain input; direct kick-WAV triggering is not implemented in this build. Sidechain routing and audible behavior were not exercised in this host session.</li>
+<li><strong>Still open:</strong> install/scan the current Release bundles in FL Studio 21, audition MIDI, compare against the reference at matched level, save/reopen state, route an external kick mixer input, and verify Field3D with live stereo playback. Until then, do not call the synth a 1:1 reconstruction or the VSTs DAW-accepted.</li>
+</ul>
+<h2 id="patchlab-factory-resource-packaging-gap-installer-updated-fl-studio-pending">PatchLab factory-resource packaging gap — installer updated; FL Studio pending</h2>
+<ul>
+<li>Confirmed the PatchLab code resolves factory tables and factory presets under C:/ProgramData/AudioTools/PatchLab. That directory does not currently exist on this machine, so the installed builds cannot find the default resource pack. Both required fallback files are present in the project source under Resources/WavetablesFLAC/Analog.</li>
+<li>The Release source contains 215 .wt2048 factory wavetable files and 217 preset XML files. The engine’s installation recipe flattens preset XML into Presets because its preset loader does not recurse; the wavetable loader does recurse and uses subfolder names as categories.</li>
+<li>Updated install-vst3-system.ps1 to stage both resource sets to the exact ProgramData path used by PatchLab, preserve wavetable categories, flatten preset XML, and verify every source/staged/installed SHA-256. Existing changed resources are only replaced with -UpdateExisting and are retained in a rollback directory; failures roll back newly copied resources alongside VST3 bundles.</li>
+<li>Parsed the updated PowerShell installer successfully. It has not been executed; no system files were changed. The earlier wavetable warning may have resulted from unavailable factory resources, but generated-patch state save/reopen is still unverified.</li>
+<li><strong>Still open:</strong> install the packages, scan both current VST3 bundles in FL Studio 21, open PatchLab and Field3D, then test patch restore, MIDI/A-B, routed sidechain, and live stereo response. FL Studio acceptance remains open.</li>
+</ul>
+<h2 id="patchlab-legacy-wavetable-state-default-release-rebuilt-host-restore-pending">PatchLab legacy wavetable-state default — Release rebuilt; host restore pending</h2>
+<ul>
+<li>Updated state restoration so older plugin states with no wt1/wt2 names retain the processor’s standard Analog PWM Square 01 and Analog PWM Saw 01 selections instead of replacing them with empty names.</li>
+<li>Rebuilt PatchLab_VST3 Release successfully with Visual Studio 2022/MSVC and the existing CMake configuration. New local binary SHA-256: 80401FA065E7F5400423DA01978FC532C0CA32FF46090FD3EB26E1F125132E02. The installer now pins this build and recognizes the prior 62F480 and DF6B5C2 builds for controlled replacement.</li>
+<li>This fix and the resource-pack installer change have not been installed or reopened in a plugin host. The earlier missing-asset warning is not yet considered resolved. The previous analyzer/generator observation was on build DF6B5C2; this rebuilt binary has only build evidence so far.</li>
+<li>The FL default destination currently contains PatchLab 62F48001B2960E106A8EA5B97ACD43772322F4F46BE323FAD19271B77B2F959B and Field3D 81EB8ED4F02E3C59A7BBF811F12CB0EC54CDE8A7E7B01B3EE297371C94B1F2B8, both recognized predecessors in the installer; use -UpdateExisting when running it elevated.</li>
+<li><strong>Still open:</strong> install the new bundle and factory assets, then check fresh-state and legacy-state restore plus MIDI and audio behavior in FL Studio 21.</li>
+</ul>
+<h2 id="local-audiopluginhost-retry-for-patchlab-8040-observation-incomplete">Local AudioPluginHost retry for PatchLab 8040 — observation incomplete</h2>
+<ul>
+<li>Launched the existing local JUCE AudioPluginHost executable, but did not load the PatchLab 8040 build. The accessibility tree initially returned the host window; a screenshot request then failed with the exact message “foreground window did not report a process id.”</li>
+<li>Refreshed the app and window inventory as required; AudioPluginHost was no longer returned. A PowerShell process check confirmed AudioPluginHost and FL Studio were not running. No matching Windows Application Error/WER events (IDs 1000/1001) appeared in the last 15 minutes.</li>
+<li>This is an incomplete host observation, not evidence of a PatchLab crash. The new build remains build-verified only; restore behavior and FL Studio acceptance remain unverified.</li>
+</ul>
+<h2 id="field3d-figbug-gui-follow-up-2026-11-16">Field3D FigBug GUI follow-up — 2026-11-16</h2>
+<ul>
+<li>The user pointed out that Field3D should use the FigBug/Wavetable interface more fully. Field3D now uses GIN's actual <code>gin::ParamHeader</code> for its source-position and stereo-image modules, and retains the upstream <code>gin::CopperLookAndFeel</code> rotary drawing, Inter font and copper/charcoal palette. Its 3D field and L/R vectorscope stay purpose-built because the upstream oscillator/filter/envelope layout does not represent a spatial effect.</li>
+<li>Improved label scale and grid contrast, restored the default Copper rotary colours, replaced a separator that rendered incorrectly, made the top status reflect input presence, and reduced the default editor height to 640 px.</li>
+<li>Release <code>Field3D_VST3</code> rebuilt successfully; SHA-256: <code>8714308FAD884A97964607C52451E743CC5F21A445C368F329E0007483BE0615</code>. The previous local build <code>644BBE1…</code> opened in JUCE AudioPluginHost and showed the module headers/status. The final <code>8714308…</code> build did not get a host screenshot after the last visual pass because the Windows accessibility lookup failed on restart; only its build is verified.</li>
+<li><code>install-vst3-system.ps1</code> now pins the <code>8714308…</code> build and recognizes <code>1D108619…</code> as its predecessor. The FL Studio system bundle remains <code>81EB8ED4F02E3C59A7BBF811F12CB0EC54CDE8A7E7B01B3EE297371C94B1F2B8</code>, so FL still loads the older interface until the installer is run elevated with <code>-UpdateExisting</code>. No FL Studio load or audio-input behavior is claimed for the new build.</li>
+</ul>
+</div></body></html>

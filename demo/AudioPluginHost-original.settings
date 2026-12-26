@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<PROPERTIES>
+  <VALUE name="pluginScanMode" val="0"/>
+  <VALUE name="pluginList">
+    <KNOWNPLUGINS>
+      <PLUGIN name="Arpeggiator" format="Internal" category="Synth" manufacturer="JUCE"
+              version="9.0.0" file="Arpeggiator" uniqueId="6ee78399" isInstrument="1"
+              fileTime="0" infoUpdateTime="0" numInputs="0" numOutputs="0"
+              isShell="0" hasARAExtension="0" uid="6ee78399"/>
+      <PLUGIN name="Audio Input" descriptiveName="" format="Internal" category="I/O devices"
+              manufacturer="JUCE" version="1.0" file="" uniqueId="246006c0"
+              isInstrument="0" fileTime="0" infoUpdateTime="0" numInputs="0"
+              numOutputs="0" isShell="0" hasARAExtension="0" uid="246006c0"/>
+      <PLUGIN name="Audio Output" descriptiveName="" format="Internal" category="I/O devices"
+              manufacturer="JUCE" version="1.0" file="" uniqueId="724248cb"
+              isInstrument="0" fileTime="0" infoUpdateTime="0" numInputs="0"
+              numOutputs="0" isShell="0" hasARAExtension="0" uid="724248cb"/>
+      <PLUGIN name="AudioPluginDemo" format="Internal" category="Effect" manufacturer="JUCE"
+              version="9.0.0" file="AudioPluginDemo" uniqueId="4d00ec0c" isInstrument="0"
+              fileTime="0" infoUpdateTime="0" numInputs="2" numOutputs="2"
+              isShell="0" hasARAExtension="0" uid="4d00ec0c"/>
+      <PLUGIN name="AUv3 Synth" format="Internal" category="Synth" manufacturer="JUCE"
+              version="9.0.0" file="AUv3 Synth" uniqueId="e86c6fed" isInstrument="1"
+              fileTime="0" infoUpdateTime="0" numInputs="0" numOutputs="2"
+              isShell="0" hasARAExtension="0" uid="e86c6fed"/>
+      <PLUGIN name="DSPModulePluginDemo" format="Internal" category="Effect"
+              manufacturer="JUCE" version="9.0.0" file="DSPModulePluginDemo"
+              uniqueId="fa106703" isInstrument="0" fileTime="0" infoUpdateTime="0"
+              numInputs="2" numOutputs="2" isShell="0" hasARAExtension="0"
+              uid="fa106703"/>
+      <PLUGIN name="Gain PlugIn" format="Internal" category="Effect" manufacturer="JUCE"
+              version="9.0.0" file="Gain PlugIn" uniqueId="7987ff14" isInstrument="0"
+              fileTime="0" infoUpdateTime="0" numInputs="2" numOutputs="2"
+              isShell="0" hasARAExtension="0" uid="7987ff14"/>
+      <PLUGIN name="MIDI Input" descriptiveName="" format="Internal" category="I/O devices"
+              manufacturer="JUCE" version="1.0" file="" uniqueId="a9e4f9eb"
+              isInstrument="0" fileTime="0" infoUpdateTime="0" numInputs="0"
+              numOutputs="0" isShell="0" hasARAExtension="0" uid="a9e4f9eb"/>
+      <PLUGIN name="MIDI Logger" format="Internal" category="Synth" manufacturer="JUCE"
+              version="9.0.0" file="MIDI Logger" uniqueId="97e2978f" isInstrument="1"
+              fileTime="0" infoUpdateTime="0" numInputs="0" numOutputs="0"
+              isShell="0" hasARAExtension="0" uid="97e2978f"/>
+      <PLUGIN name="MIDI Output" descriptiveName="" format="Internal" category="I/O devices"
+              manufacturer="JUCE" version="1.0" file="" uniqueId="9d5bbb00"
+              isInstrument="0" fileTime="0" infoUpdateTime="0" numInputs="0"
+              numOutputs="0" isShell="0" hasARAExtension="0" uid="9d5bbb00"/>
+      <PLUGIN name="Multi Out Synth PlugIn" format="Internal" category="Generator"
+              manufacturer="JUCE" version="9.0.0" file="Multi Out Synth PlugIn"
+              uniqueId="1108c0d0" isInstrument="0" fileTime="0" infoUpdateTime="0"
+              numInputs="0" numOutputs="2" isShell="0" hasARAExtension="0"
+              uid="1108c0d0"/>
+      <PLUGIN name="NoiseGate" format="Internal" category="Effect" manufacturer="JUCE"
+              version="9.0.0" file="NoiseGate" uniqueId="b3d8eae5" isInstrument="0"
+              fileTime="0" infoUpdateTime="0" numInputs="4" numOutputs="2"
+              isShell="0" hasARAExtension="0" uid="b3d8eae5"/>
+      <PLUGIN name="Reverb" format="Internal" category="Effect" manufacturer="JUCE"
+              version="9.0.0" file="Reverb" uniqueId="91b3d5f2" isInstrument="0"
+              fileTime="0" infoUpdateTime="0" numInputs="2" numOutputs="2"
+              isShell="0" hasARAExtension="0" uid="91b3d5f2"/>
+      <PLUGIN name="SamplerPlugin" format="Internal" category="Synth" manufacturer="JUCE"
+              version="9.0.0" file="SamplerPlugin" uniqueId="2a34a53b" isInstrument="1"
+              fileTime="0" infoUpdateTime="0" numInputs="0" numOutputs="2"
+              isShell="0" hasARAExtension="0" uid="2a34a53b"/>
+      <PLUGIN name="Sine Wave Synth" format="Internal" category="Synth" manufacturer="JUCE"
+              version="9.0.0" file="Sine Wave Synth" uniqueId="16fd76a8" isInstrument="1"
+              fileTime="0" infoUpdateTime="0" numInputs="0" numOutputs="2"
+              isShell="0" hasARAExtension="0" uid="16fd76a8"/>
+      <PLUGIN name="Surround PlugIn" format="Internal" category="Effect" manufacturer="JUCE"
+              version="9.0.0" file="Surround PlugIn" uniqueId="a9805075" isInstrument="0"
+              fileTime="0" infoUpdateTime="0" numInputs="2" numOutputs="2"
+              isShell="0" hasARAExtension="0" uid="a9805075"/>
+    </KNOWNPLUGINS>
+  </VALUE>
+</PROPERTIES>

@@ -1,0 +1,838 @@
+{
+  "schema_version": "1.0.0",
+  "plugin": "Field3D",
+  "class_id": "ABCDEF019182FAEB41546C7346334431",
+  "param_order": [
+    "x",
+    "y",
+    "z",
+    "spread",
+    "center",
+    "pan",
+    "width",
+    "room",
+    "ceiling",
+    "saturation",
+    "compress"
+  ],
+  "presets": [
+    {
+      "preset_id": "BP-001",
+      "preset_name": "F3D_DREAM_DREAM-001_GUITAR_ETHEREAL_NATURAL_0001",
+      "schema_version": "1.0.0",
+      "file": "field3d_presets/vstpresets/BP-001_F3D_DREAM_DREAM-001_GUITAR_ETHEREAL_NATURAL_0001.vstpreset",
+      "genre": {
+        "family": "DREAM",
+        "subgenre_id": "DREAM-001",
+        "subgenre": "Dream Pop"
+      },
+      "stem": {
+        "id": "STEM-20",
+        "name": "Guitar"
+      },
+      "spatial": "Ethereal",
+      "variant": "NATURAL",
+      "artist_references": [
+        "AR-029",
+        "AR-030",
+        "AR-031"
+      ],
+      "reference_note": "Robin Guthrie's reverb-forward guitars, Slowdive's \"a bit more... MORE\" reverb pass, Beach House's movie-shot-in-a-room ambience: wet layer wide and high, dry core kept stable.",
+      "design_intent": "Soft, diffuse guitar field with a stable dry core",
+      "quality": "VERIFIED_ROUNDTRIP",
+      "params": {
+        "x": 0,
+        "y": 0.35,
+        "z": 0.3,
+        "spread": 0.75,
+        "center": 0.55,
+        "pan": 0,
+        "width": 1.25,
+        "room": 0.7,
+        "ceiling": -1.5,
+        "saturation": 0.1,
+        "compress": 0.35
+      },
+      "authoring_date": "2026-12-31",
+      "revision": "1.0.0"
+    },
+    {
+      "preset_id": "BP-002",
+      "preset_name": "F3D_DREAM_DREAM-002_GUITAR_IMMERSIVE_WIDE_0002",
+      "schema_version": "1.0.0",
+      "file": "field3d_presets/vstpresets/BP-002_F3D_DREAM_DREAM-002_GUITAR_IMMERSIVE_WIDE_0002.vstpreset",
+      "genre": {
+        "family": "DREAM",
+        "subgenre_id": "DREAM-002",
+        "subgenre": "Shoegaze"
+      },
+      "stem": {
+        "id": "STEM-20",
+        "name": "Guitar"
+      },
+      "spatial": "Immersive",
+      "variant": "WIDE",
+      "artist_references": [
+        "AR-025",
+        "AR-026",
+        "AR-030"
+      ],
+      "reference_note": "Kevin Shields' glide-guitar density with mono-centered glue; Alan Moulder's disciplined lows: side energy lives above the low band.",
+      "design_intent": "Layered wall-of-sound width while retaining center definition",
+      "quality": "VERIFIED_ROUNDTRIP",
+      "params": {
+        "x": 0,
+        "y": 0.15,
+        "z": 0.15,
+        "spread": 0.95,
+        "center": 0.7,
+        "pan": 0,
+        "width": 1.6,
+        "room": 0.55,
+        "ceiling": -1.0,
+        "saturation": 0.18,
+        "compress": 0.4
+      },
+      "authoring_date": "2026-12-31",
+      "revision": "1.0.0"
+    },
+    {
+      "preset_id": "BP-003",
+      "preset_name": "F3D_CITY_CITY-001_EPIANO_INTIMATE_SUBTLE_0003",
+      "schema_version": "1.0.0",
+      "file": "field3d_presets/vstpresets/BP-003_F3D_CITY_CITY-001_EPIANO_INTIMATE_SUBTLE_0003.vstpreset",
+      "genre": {
+        "family": "CITY",
+        "subgenre_id": "CITY-001",
+        "subgenre": "City Pop"
+      },
+      "stem": {
+        "id": "STEM-18",
+        "name": "Keys (Electric Piano)"
+      },
+      "spatial": "Intimate",
+      "variant": "SUBTLE",
+      "artist_references": [
+        "AR-037",
+        "AR-038",
+        "AR-039"
+      ],
+      "reference_note": "Yamashita-era interlocking keyboards with LA session fidelity: warm tanh drive, small room, front placement.",
+      "design_intent": "Warm center with subtle room and restrained stereo spread",
+      "quality": "VERIFIED_ROUNDTRIP",
+      "params": {
+        "x": 0,
+        "y": -0.25,
+        "z": 0.05,
+        "spread": 0.28,
+        "center": 0.9,
+        "pan": 0,
+        "width": 0.9,
+        "room": 0.22,
+        "ceiling": -1.2,
+        "saturation": 0.22,
+        "compress": 0.3
+      },
+      "authoring_date": "2026-12-31",
+      "revision": "1.0.0"
+    },
+    {
+      "preset_id": "BP-004",
+      "preset_name": "F3D_CITY_CITY-001_EBASS_INTIMATE_SUBTLE_0004",
+      "schema_version": "1.0.0",
+      "file": "field3d_presets/vstpresets/BP-004_F3D_CITY_CITY-001_EBASS_INTIMATE_SUBTLE_0004.vstpreset",
+      "genre": {
+        "family": "CITY",
+        "subgenre_id": "CITY-001",
+        "subgenre": "City Pop"
+      },
+      "stem": {
+        "id": "STEM-15",
+        "name": "Acoustic Bass (Electric)"
+      },
+      "spatial": "Intimate",
+      "variant": "SUBTLE",
+      "artist_references": [
+        "AR-037",
+        "AR-040"
+      ],
+      "reference_note": "Fingered electric bass kept mono-centered (side gain 0.12), gentle saturation for midrange presence.",
+      "design_intent": "Stable low end with natural midrange presence",
+      "quality": "VERIFIED_ROUNDTRIP",
+      "params": {
+        "x": 0,
+        "y": -0.45,
+        "z": -0.1,
+        "spread": 0.1,
+        "center": 0.95,
+        "pan": 0,
+        "width": 0.6,
+        "room": 0.1,
+        "ceiling": -1.0,
+        "saturation": 0.28,
+        "compress": 0.35
+      },
+      "authoring_date": "2026-12-31",
+      "revision": "1.0.0"
+    },
+    {
+      "preset_id": "BP-005",
+      "preset_name": "F3D_SYNTH_SYNTH-005_SYNTH_PANORAMIC_STANDARD_0005",
+      "schema_version": "1.0.0",
+      "file": "field3d_presets/vstpresets/BP-005_F3D_SYNTH_SYNTH-005_SYNTH_PANORAMIC_STANDARD_0005.vstpreset",
+      "genre": {
+        "family": "SYNTH",
+        "subgenre_id": "SYNTH-005",
+        "subgenre": "Synthwave"
+      },
+      "stem": {
+        "id": "STEM-16",
+        "name": "Synth Lead"
+      },
+      "spatial": "Panoramic",
+      "variant": "STANDARD",
+      "artist_references": [
+        "AR-035",
+        "AR-039"
+      ],
+      "reference_note": "Kavinsky's lush-but-soft leads; Kadomatsu's bright synth stacks: unfiltered air (z up), moderate side gain.",
+      "design_intent": "Bright retro lead with controlled lateral width",
+      "quality": "VERIFIED_ROUNDTRIP",
+      "params": {
+        "x": 0,
+        "y": -0.3,
+        "z": 0.45,
+        "spread": 0.6,
+        "center": 0.85,
+        "pan": 0,
+        "width": 1.15,
+        "room": 0.28,
+        "ceiling": -0.8,
+        "saturation": 0.3,
+        "compress": 0.25
+      },
+      "authoring_date": "2026-12-31",
+      "revision": "1.0.0"
+    },
+    {
+      "preset_id": "BP-006",
+      "preset_name": "F3D_SYNTH_SYNTH-001_VOX_INTIMATE_SUBTLE_0006",
+      "schema_version": "1.0.0",
+      "file": "field3d_presets/vstpresets/BP-006_F3D_SYNTH_SYNTH-001_VOX_INTIMATE_SUBTLE_0006.vstpreset",
+      "genre": {
+        "family": "SYNTH",
+        "subgenre_id": "SYNTH-001",
+        "subgenre": "Synth-Pop"
+      },
+      "stem": {
+        "id": "STEM-01",
+        "name": "Main Vocal"
+      },
+      "spatial": "Intimate",
+      "variant": "SUBTLE",
+      "artist_references": [
+        "AR-013",
+        "AR-033",
+        "AR-034",
+        "AR-038"
+      ],
+      "reference_note": "Max Martin's forward low-mid vocal balance; Depeche Mode/Vince Clarke printed ambience kept short and controlled.",
+      "design_intent": "Forward vocal with controlled ambience",
+      "quality": "VERIFIED_ROUNDTRIP",
+      "params": {
+        "x": 0,
+        "y": -0.85,
+        "z": 0.1,
+        "spread": 0.22,
+        "center": 0.92,
+        "pan": 0,
+        "width": 0.85,
+        "room": 0.16,
+        "ceiling": -1.0,
+        "saturation": 0.12,
+        "compress": 0.45
+      },
+      "authoring_date": "2026-12-31",
+      "revision": "1.0.0"
+    },
+    {
+      "preset_id": "BP-007",
+      "preset_name": "F3D_ROCK_ROCK-004_GUITAR_ROOM_NATURAL_0007",
+      "schema_version": "1.0.0",
+      "file": "field3d_presets/vstpresets/BP-007_F3D_ROCK_ROCK-004_GUITAR_ROOM_NATURAL_0007.vstpreset",
+      "genre": {
+        "family": "ROCK",
+        "subgenre_id": "ROCK-004",
+        "subgenre": "Indie Rock"
+      },
+      "stem": {
+        "id": "STEM-20",
+        "name": "Guitar"
+      },
+      "spatial": "Room",
+      "variant": "NATURAL",
+      "artist_references": [
+        "AR-026",
+        "AR-027",
+        "AR-052"
+      ],
+      "reference_note": "Alan Moulder amp-room depth; Aaron Dessner's natural band space; mild tanh for crunch.",
+      "design_intent": "Natural amp-room impression and moderate width",
+      "quality": "VERIFIED_ROUNDTRIP",
+      "params": {
+        "x": 0,
+        "y": 0.05,
+        "z": 0.05,
+        "spread": 0.45,
+        "center": 0.8,
+        "pan": 0,
+        "width": 1.05,
+        "room": 0.4,
+        "ceiling": -1.0,
+        "saturation": 0.25,
+        "compress": 0.3
+      },
+      "authoring_date": "2026-12-31",
+      "revision": "1.0.0"
+    },
+    {
+      "preset_id": "BP-008",
+      "preset_name": "F3D_ROCK_ROCK-011_GUITAR_CINEMATIC_WIDE_0008",
+      "schema_version": "1.0.0",
+      "file": "field3d_presets/vstpresets/BP-008_F3D_ROCK_ROCK-011_GUITAR_CINEMATIC_WIDE_0008.vstpreset",
+      "genre": {
+        "family": "ROCK",
+        "subgenre_id": "ROCK-011",
+        "subgenre": "Post-Rock"
+      },
+      "stem": {
+        "id": "STEM-20",
+        "name": "Guitar"
+      },
+      "spatial": "Cinematic",
+      "variant": "WIDE",
+      "artist_references": [
+        "AR-027",
+        "AR-028",
+        "AR-053",
+        "AR-058",
+        "AR-060"
+      ],
+      "reference_note": "Tool's volume-swelling depth, Radiohead's evolving rear layers, Zimmer/Göransson worldising: deep rear field with dry core preserved.",
+      "design_intent": "Long evolving depth with a clear direct signal",
+      "quality": "VERIFIED_ROUNDTRIP",
+      "params": {
+        "x": 0,
+        "y": 0.6,
+        "z": 0.2,
+        "spread": 0.7,
+        "center": 0.75,
+        "pan": 0,
+        "width": 1.3,
+        "room": 0.75,
+        "ceiling": -1.2,
+        "saturation": 0.1,
+        "compress": 0.35
+      },
+      "authoring_date": "2026-12-31",
+      "revision": "1.0.0"
+    },
+    {
+      "preset_id": "BP-009",
+      "preset_name": "F3D_ROCK_ROCK-010_GUITAR_ORBITAL_WIDE_0009",
+      "schema_version": "1.0.0",
+      "file": "field3d_presets/vstpresets/BP-009_F3D_ROCK_ROCK-010_GUITAR_ORBITAL_WIDE_0009.vstpreset",
+      "genre": {
+        "family": "ROCK",
+        "subgenre_id": "ROCK-010",
+        "subgenre": "Psychedelic Rock"
+      },
+      "stem": {
+        "id": "STEM-20",
+        "name": "Guitar"
+      },
+      "spatial": "Orbital",
+      "variant": "WIDE",
+      "artist_references": [
+        "AR-028"
+      ],
+      "reference_note": "Radiohead's psychedelic layering: wide static field with strong center; the source provides the movement.",
+      "design_intent": "Slow modulation around a stable center (modulation comes from the source; Field3D holds the stable center)",
+      "quality": "VERIFIED_ROUNDTRIP",
+      "params": {
+        "x": 0,
+        "y": 0.1,
+        "z": 0.1,
+        "spread": 0.85,
+        "center": 0.75,
+        "pan": 0,
+        "width": 1.45,
+        "room": 0.45,
+        "ceiling": -1.0,
+        "saturation": 0.2,
+        "compress": 0.3
+      },
+      "authoring_date": "2026-12-31",
+      "revision": "1.0.0"
+    },
+    {
+      "preset_id": "BP-010",
+      "preset_name": "F3D_RNB_RNB-002_VOX_FLOATING_NATURAL_0010",
+      "schema_version": "1.0.0",
+      "file": "field3d_presets/vstpresets/BP-010_F3D_RNB_RNB-002_VOX_FLOATING_NATURAL_0010.vstpreset",
+      "genre": {
+        "family": "RNB",
+        "subgenre_id": "RNB-002",
+        "subgenre": "Alternative R&B"
+      },
+      "stem": {
+        "id": "STEM-01",
+        "name": "Main Vocal"
+      },
+      "spatial": "Floating",
+      "variant": "NATURAL",
+      "artist_references": [
+        "AR-010",
+        "AR-014",
+        "AR-019",
+        "AR-049"
+      ],
+      "reference_note": "Fred again..'s floating intimacy, Antonoff's printed doubles, Kaytranada's close vocal feel, Bon Iver's tape-saturated space.",
+      "design_intent": "Close dry core with soft diffuse layers",
+      "quality": "VERIFIED_ROUNDTRIP",
+      "params": {
+        "x": 0,
+        "y": -0.6,
+        "z": 0.15,
+        "spread": 0.35,
+        "center": 0.88,
+        "pan": 0,
+        "width": 1.0,
+        "room": 0.42,
+        "ceiling": -1.5,
+        "saturation": 0.15,
+        "compress": 0.45
+      },
+      "authoring_date": "2026-12-31",
+      "revision": "1.0.0"
+    },
+    {
+      "preset_id": "BP-011",
+      "preset_name": "F3D_RAP_RAP-001_B808_UNDERGROUND_SUBTLE_0011",
+      "schema_version": "1.0.0",
+      "file": "field3d_presets/vstpresets/BP-011_F3D_RAP_RAP-001_B808_UNDERGROUND_SUBTLE_0011.vstpreset",
+      "genre": {
+        "family": "RAP",
+        "subgenre_id": "RAP-001",
+        "subgenre": "Trap"
+      },
+      "stem": {
+        "id": "STEM-13",
+        "name": "Sub Bass (808)"
+      },
+      "spatial": "Underground",
+      "variant": "SUBTLE",
+      "artist_references": [
+        "AR-005",
+        "AR-009",
+        "AR-021",
+        "AR-022",
+        "AR-010"
+      ],
+      "reference_note": "808 replacement discipline (Mike Dean / Metro Boomin): dead-center sub (side gain 0.08), slightly darkened air restrains harmonics, tight ceiling.",
+      "design_intent": "Mono-compatible low end and restrained upper harmonics",
+      "quality": "VERIFIED_ROUNDTRIP",
+      "params": {
+        "x": 0,
+        "y": -0.55,
+        "z": -0.15,
+        "spread": 0.08,
+        "center": 1.0,
+        "pan": 0,
+        "width": 0.5,
+        "room": 0.06,
+        "ceiling": -0.6,
+        "saturation": 0.3,
+        "compress": 0.3
+      },
+      "authoring_date": "2026-12-31",
+      "revision": "1.0.0"
+    },
+    {
+      "preset_id": "BP-012",
+      "preset_name": "F3D_BASS_BASS-002_PAD_FLUID_STANDARD_0012",
+      "schema_version": "1.0.0",
+      "file": "field3d_presets/vstpresets/BP-012_F3D_BASS_BASS-002_PAD_FLUID_STANDARD_0012.vstpreset",
+      "genre": {
+        "family": "BASS",
+        "subgenre_id": "BASS-002",
+        "subgenre": "Liquid Drum and Bass"
+      },
+      "stem": {
+        "id": "STEM-22",
+        "name": "Pad"
+      },
+      "spatial": "Fluid",
+      "variant": "STANDARD",
+      "artist_references": [
+        "AR-042"
+      ],
+      "reference_note": "Jon Hopkins' generative, layered ambience: rear-diffuse pad with airy, unfiltered top.",
+      "design_intent": "Smooth evolving ambience with controlled movement",
+      "quality": "VERIFIED_ROUNDTRIP",
+      "params": {
+        "x": 0,
+        "y": 0.45,
+        "z": 0.35,
+        "spread": 0.8,
+        "center": 0.65,
+        "pan": 0,
+        "width": 1.35,
+        "room": 0.62,
+        "ceiling": -1.5,
+        "saturation": 0.08,
+        "compress": 0.4
+      },
+      "authoring_date": "2026-12-31",
+      "revision": "1.0.0"
+    },
+    {
+      "preset_id": "BP-013",
+      "preset_name": "F3D_EDM_EDM-001_SYNTH_ELEVATED_STANDARD_0013",
+      "schema_version": "1.0.0",
+      "file": "field3d_presets/vstpresets/BP-013_F3D_EDM_EDM-001_SYNTH_ELEVATED_STANDARD_0013.vstpreset",
+      "genre": {
+        "family": "EDM",
+        "subgenre_id": "EDM-001",
+        "subgenre": "Progressive House"
+      },
+      "stem": {
+        "id": "STEM-16",
+        "name": "Synth Lead"
+      },
+      "spatial": "Elevated",
+      "variant": "STANDARD",
+      "artist_references": [
+        "AR-001",
+        "AR-002",
+        "AR-003",
+        "AR-004"
+      ],
+      "reference_note": "KSHMR's strong-mono-then-stereo-fill rule, Prydz's elevated lead image, deadmau5's clean depth: centered core, controlled side fill.",
+      "design_intent": "Forward lead with subtle height impression (unfiltered air via z > 0)",
+      "quality": "VERIFIED_ROUNDTRIP",
+      "params": {
+        "x": 0,
+        "y": -0.5,
+        "z": 0.4,
+        "spread": 0.55,
+        "center": 0.9,
+        "pan": 0,
+        "width": 1.1,
+        "room": 0.3,
+        "ceiling": -0.6,
+        "saturation": 0.22,
+        "compress": 0.3
+      },
+      "authoring_date": "2026-12-31",
+      "revision": "1.0.0"
+    },
+    {
+      "preset_id": "BP-014",
+      "preset_name": "F3D_CIN_CIN-001_BRASS_CINEMATIC_STANDARD_0014",
+      "schema_version": "1.0.0",
+      "file": "field3d_presets/vstpresets/BP-014_F3D_CIN_CIN-001_BRASS_CINEMATIC_STANDARD_0014.vstpreset",
+      "genre": {
+        "family": "CIN",
+        "subgenre_id": "CIN-001",
+        "subgenre": "Orchestral Score"
+      },
+      "stem": {
+        "id": "STEM-21",
+        "name": "Brass / Winds"
+      },
+      "spatial": "Cinematic",
+      "variant": "STANDARD",
+      "artist_references": [
+        "AR-032",
+        "AR-047",
+        "AR-048",
+        "AR-053",
+        "AR-054",
+        "AR-055",
+        "AR-056",
+        "AR-060"
+      ],
+      "reference_note": "Zimmer's invented-instrument weight, Holkenborg's layered scale, Snarky Puppy's living-room depth: section body forward, room reflections controlled.",
+      "design_intent": "Large-scale section depth and controlled early reflections",
+      "quality": "VERIFIED_ROUNDTRIP",
+      "params": {
+        "x": 0,
+        "y": 0.25,
+        "z": 0.1,
+        "spread": 0.65,
+        "center": 0.82,
+        "pan": 0,
+        "width": 1.25,
+        "room": 0.58,
+        "ceiling": -1.0,
+        "saturation": 0.2,
+        "compress": 0.45
+      },
+      "authoring_date": "2026-12-31",
+      "revision": "1.0.0"
+    },
+    {
+      "preset_id": "BP-015",
+      "preset_name": "F3D_AMB_AMB-001_TEXTURE_DEEP_WIDE_0015",
+      "schema_version": "1.0.0",
+      "file": "field3d_presets/vstpresets/BP-015_F3D_AMB_AMB-001_TEXTURE_DEEP_WIDE_0015.vstpreset",
+      "genre": {
+        "family": "AMB",
+        "subgenre_id": "AMB-001",
+        "subgenre": "Ambient"
+      },
+      "stem": {
+        "id": "STEM-24",
+        "name": "FX / Texture"
+      },
+      "spatial": "Deep",
+      "variant": "WIDE",
+      "artist_references": [
+        "AR-011",
+        "AR-041",
+        "AR-042",
+        "AR-043",
+        "AR-044"
+      ],
+      "reference_note": "Eno's \"as ignorable as it is interesting\", Burial's rain-faded textures, BoC's tape nostalgia: deepest rear placement, long room, gentle ceiling.",
+      "design_intent": "Slow, diffuse, low-motion environmental field",
+      "quality": "VERIFIED_ROUNDTRIP",
+      "params": {
+        "x": 0,
+        "y": 0.75,
+        "z": 0.25,
+        "spread": 0.85,
+        "center": 0.55,
+        "pan": 0,
+        "width": 1.3,
+        "room": 0.85,
+        "ceiling": -2.0,
+        "saturation": 0.06,
+        "compress": 0.25
+      },
+      "authoring_date": "2026-12-31",
+      "revision": "1.0.0"
+    },
+    {
+      "preset_id": "BP-016",
+      "preset_name": "F3D_MET_MET-009_GUITAR_PANORAMIC_EXTREME_0016",
+      "schema_version": "1.0.0",
+      "file": "field3d_presets/vstpresets/BP-016_F3D_MET_MET-009_GUITAR_PANORAMIC_EXTREME_0016.vstpreset",
+      "genre": {
+        "family": "MET",
+        "subgenre_id": "MET-009",
+        "subgenre": "Metalcore"
+      },
+      "stem": {
+        "id": "STEM-20",
+        "name": "Guitar"
+      },
+      "spatial": "Panoramic",
+      "variant": "EXTREME",
+      "artist_references": [
+        "AR-057",
+        "AR-058",
+        "AR-059",
+        "AR-060"
+      ],
+      "reference_note": "Meshuggah's surgical width with centered foundation, Tue Madsen's tight punch, Devin Townsend's maximalism restrained by the ceiling.",
+      "design_intent": "Wide rhythm guitars (kick and bass stems stay centered elsewhere); slight darkening of the wet path for disciplined lows",
+      "quality": "VERIFIED_ROUNDTRIP",
+      "params": {
+        "x": 0,
+        "y": -0.1,
+        "z": -0.05,
+        "spread": 0.9,
+        "center": 0.85,
+        "pan": 0,
+        "width": 1.7,
+        "room": 0.25,
+        "ceiling": -0.8,
+        "saturation": 0.28,
+        "compress": 0.4
+      },
+      "authoring_date": "2026-12-31",
+      "revision": "1.0.0"
+    },
+    {
+      "preset_id": "BP-017",
+      "preset_name": "F3D_JAZZ_JAZZ-005_EPIANO_ROOM_NATURAL_0017",
+      "schema_version": "1.0.0",
+      "file": "field3d_presets/vstpresets/BP-017_F3D_JAZZ_JAZZ-005_EPIANO_ROOM_NATURAL_0017.vstpreset",
+      "genre": {
+        "family": "JAZZ",
+        "subgenre_id": "JAZZ-005",
+        "subgenre": "Jazz Fusion"
+      },
+      "stem": {
+        "id": "STEM-18",
+        "name": "Keys (Electric Piano)"
+      },
+      "spatial": "Room",
+      "variant": "NATURAL",
+      "artist_references": [
+        "AR-023",
+        "AR-024",
+        "AR-037",
+        "AR-045",
+        "AR-046",
+        "AR-048"
+      ],
+      "reference_note": "Herbie's sectional clarity, Glasper's room feel, Snarky Puppy ensemble space; compression low to protect transients.",
+      "design_intent": "Natural ensemble space and transient clarity",
+      "quality": "VERIFIED_ROUNDTRIP",
+      "params": {
+        "x": 0,
+        "y": -0.1,
+        "z": 0.05,
+        "spread": 0.35,
+        "center": 0.88,
+        "pan": 0,
+        "width": 1.0,
+        "room": 0.32,
+        "ceiling": -1.5,
+        "saturation": 0.12,
+        "compress": 0.25
+      },
+      "authoring_date": "2026-12-31",
+      "revision": "1.0.0"
+    },
+    {
+      "preset_id": "BP-018",
+      "preset_name": "F3D_ACO_ACO-002_GUITAR_INTIMATE_NATURAL_0018",
+      "schema_version": "1.0.0",
+      "file": "field3d_presets/vstpresets/BP-018_F3D_ACO_ACO-002_GUITAR_INTIMATE_NATURAL_0018.vstpreset",
+      "genre": {
+        "family": "ACO",
+        "subgenre_id": "ACO-002",
+        "subgenre": "Indie Folk"
+      },
+      "stem": {
+        "id": "STEM-20",
+        "name": "Guitar"
+      },
+      "spatial": "Intimate",
+      "variant": "NATURAL",
+      "artist_references": [
+        "AR-016",
+        "AR-040",
+        "AR-049",
+        "AR-050",
+        "AR-051",
+        "AR-052"
+      ],
+      "reference_note": "Bon Iver's close Bus-A sound, Sufjan's headphone-close acoustics, Fleet Foxes' choir placed in later stems; density kept low.",
+      "design_intent": "Close, natural image with low processing density",
+      "quality": "VERIFIED_ROUNDTRIP",
+      "params": {
+        "x": 0,
+        "y": -0.55,
+        "z": 0.08,
+        "spread": 0.25,
+        "center": 0.92,
+        "pan": 0,
+        "width": 0.95,
+        "room": 0.14,
+        "ceiling": -1.5,
+        "saturation": 0.1,
+        "compress": 0.2
+      },
+      "authoring_date": "2026-12-31",
+      "revision": "1.0.0"
+    },
+    {
+      "preset_id": "BP-019",
+      "preset_name": "F3D_RNB_RNB-010_EBASS_FOCUSED_SUBTLE_0019",
+      "schema_version": "1.0.0",
+      "file": "field3d_presets/vstpresets/BP-019_F3D_RNB_RNB-010_EBASS_FOCUSED_SUBTLE_0019.vstpreset",
+      "genre": {
+        "family": "RNB",
+        "subgenre_id": "RNB-010",
+        "subgenre": "Funk"
+      },
+      "stem": {
+        "id": "STEM-15",
+        "name": "Acoustic Bass (Electric)"
+      },
+      "spatial": "Focused",
+      "variant": "SUBTLE",
+      "artist_references": [
+        "AR-007",
+        "AR-008",
+        "AR-015",
+        "AR-017",
+        "AR-018",
+        "AR-019",
+        "AR-020"
+      ],
+      "reference_note": "Nile Rodgers' tightness, D'Angelo/Badu one-room pocket, Kaytranada's swing bass: full center gain, punchy saturation, steady compression.",
+      "design_intent": "Strong center and rhythmic definition",
+      "quality": "VERIFIED_ROUNDTRIP",
+      "params": {
+        "x": 0,
+        "y": -0.4,
+        "z": -0.05,
+        "spread": 0.12,
+        "center": 1.0,
+        "pan": 0,
+        "width": 0.7,
+        "room": 0.1,
+        "ceiling": -0.8,
+        "saturation": 0.35,
+        "compress": 0.4
+      },
+      "authoring_date": "2026-12-31",
+      "revision": "1.0.0"
+    },
+    {
+      "preset_id": "BP-020",
+      "preset_name": "F3D_SYNTH_SYNTH-003_SYNTH_PANORAMIC_STANDARD_0020",
+      "schema_version": "1.0.0",
+      "file": "field3d_presets/vstpresets/BP-020_F3D_SYNTH_SYNTH-003_SYNTH_PANORAMIC_STANDARD_0020.vstpreset",
+      "genre": {
+        "family": "SYNTH",
+        "subgenre_id": "SYNTH-003",
+        "subgenre": "New Wave"
+      },
+      "stem": {
+        "id": "STEM-16",
+        "name": "Synth Lead"
+      },
+      "spatial": "Panoramic",
+      "variant": "STANDARD",
+      "artist_references": [
+        "AR-033",
+        "AR-034"
+      ],
+      "reference_note": "Depeche Mode/Vince Clarke layered synthics: wide lateral layer over a mono-stable core.",
+      "design_intent": "Layered stereo synth with stable mono foundation",
+      "quality": "VERIFIED_ROUNDTRIP",
+      "params": {
+        "x": 0,
+        "y": -0.15,
+        "z": 0.2,
+        "spread": 0.65,
+        "center": 0.85,
+        "pan": 0,
+        "width": 1.35,
+        "room": 0.3,
+        "ceiling": -1.0,
+        "saturation": 0.25,
+        "compress": 0.3
+      },
+      "authoring_date": "2026-12-31",
+      "revision": "1.0.0"
+    }
+  ]
+}

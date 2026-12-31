@@ -6,3 +6,10 @@
 /.freebuff/
 /.cloud-attachments/
 /engine/.git/
+
+# preset pipeline build/output artifacts
+field3d/build/
+field3d_presets/verification/build/
+__pycache__/
+*.pyc
+field3d_presets/data/artists.json
